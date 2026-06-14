@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DivulgaTudo & Loja Digital</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    padding-bottom: 80px; 
+}
+
+header{
+    background:#0D47A1;
+    color:white;
+    text-align:center;
+    padding:20px;
+    position: relative;
+}
+
+header h1{
+    font-size:32px;
+}
+
+header p{
+    font-size:14px;
+}
+
+.btn-inscrever-header {
+    background: #00E676;
+    color: #0D47A1;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.btn-inscrever-header:hover {
+    background: #00c853;
+}
+
+.search{
+    padding:15px;
+}
+
+.search input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size: 16px;
+}
+
+.categorias{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    padding:15px;
+}
+
+.card-cat{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 2px 5px rgba(0,0,0,.1);
+    cursor:pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.card-cat:hover{
+    transform:scale(1.03);
+    background-color: #f0f4f8;
+}
+
+.card-cat.ativo {
+    background-color: #e3f2fd;
+    border: 2px solid #0D47A1;
+}
+
+.destaques{
+    padding:15px;
+}
+
+.destaques h2{
+    margin-bottom:10px;
+}
+
+/* --- ESTILIZAÇÃO DO ANÚNCIO --- */
+.anuncio{
+    background:white;
+    margin-bottom:20px;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+    position: relative;
+    border: 1px solid #e0e0e0;
+}
+
+.media-container {
+    position: relative;
+    width: 100%;
+    max-height: 280px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.anuncio img, .anuncio video {
+    width:100%;
+    max-height: 280px;
+    object-fit: cover;
+}
+
+/* Badges de Destaque */
+.badge-desconto {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff4d4f;
+    color: white;
+    padding: 4px 8px;
+    font-weight: bold;
+    font-size: 12px;
+    border-radius: 4px;
+    z-index: 4;
+}
+
+.badge-frete {
+    background: #00bfa5;
+    color: white;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.badge-condicao {
+    background: #757575;
+    color: white;
+    padding: 2px 6px;
+    font-size: 11px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+.badge-afiliado {
+    background: #6200ea;
+    color: white;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 3px;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+/* Detalhes de Preço e Vitrine */
+.container-preco {
+    margin: 8px 0;
+}
+
+.preco-antigo {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 13px;
+    margin-right: 8px;
+}
+
+.preco-atual {
+    color: #ff5722; 
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.info-estoque {
+    font-size: 12px;
+    color: #666;
+    margin: 5px 0;
+}
+
+.barra-estoque {
+    width: 100%;
+    height: 6px;
+    background: #eee;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 3px;
+}
+
+.barra-estoque-progresso {
+    height: 100%;
+    background: #ff5722;
+    border-radius: 3px;
+}
+
+/* Métodos de Pagamento Exibidos no Card */
+.vitrine-pagamentos {
+    background: #f9f9f9;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    padding: 8px;
+    margin: 10px 0;
+}
+
+.vitrine-pagamentos span {
+    font-size: 11px;
+    font-weight: bold;
+    color: #555;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.lista-badges-pagamento {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.badge-pag {
+    background: #e1f5fe;
+    color: #0288d1;
+    font-size: 11px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    border: 1px solid #b3e5fc;
+}
+
+/* Painel de Canais de Checkout */
+.painel-checkout-container {
+    display: none;
+    background: #fff3e0;
+    border: 2px dashed #ff9800;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.painel-checkout-container h4 {
+    font-size: 13px;
+    color: #e65100;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.grid-opcoes-pagamento {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.opcao-pag-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: transform 0.2s;
+}
+
+.opcao-pag-btn:hover {
+    transform: scale(1.02);
+}
+
+.op-pix { background: #00bfa5; }
+.op-card { background: #0d47a1; }
+.op-bank { background: #37474f; }
+
+/* Botões do Post */
+.btn-play-video {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    z-index: 5;
+    padding-left: 4px;
+}
+
+.btn-play-video:hover {
+    transform: scale(1.1);
+    background: rgba(230, 81, 0, 0.9);
+}
+
+.btn-assistir-youtube {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #FF0000;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.btn-assistir-youtube:hover {
+    background: #cc0000;
+}
+
+.anuncio h3{
+    margin-top:10px;
+    font-size: 18px;
+    color: #222;
+}
+
+.anuncio-botoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.btn{
+    display:inline-block;
+    background:#ff5722; 
+    color:white;
+    padding:10px 15px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+}
+
+.btn:hover {
+    background: #e64a19;
+}
+
+/* Novo Botão de Afiliados */
+.btn-afiliado {
+    display: inline-block;
+    background: #6200ea;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-afiliado:hover {
+    background: #4a00b0;
+}
+
+.btn-comentario {
+    display: inline-block;
+    background: #757575;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-comentario:hover {
+    background: #616161;
+}
+
+.btn-like {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #eeeeee;
+    color: #333333;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-like.curtido {
+    background: #e3f2fd;
+    color: #0D47A1;
+}
+
+.btn-compartilhar-post {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #e0f2f1;
+    color: #004d40;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-compartilhar-post:hover {
+    background: #b2dfdb;
+}
+
+.btn-redes-painel {
+    display: inline-block;
+    background: #00838F;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-redes-painel:hover {
+    background: #006064;
+}
+
+.painel-redes-container {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: #fcfcfc;
+    border: 1px dashed #bbb;
+    border-radius: 10px;
+}
+
+.painel-redes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.link-rede-social-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.btn-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.btn-fb { background: #1877F2; }
+.btn-yt { background: #FF0000; }
+.btn-tk { background: #000000; }
+.btn-kw { background: #FF5722; }
+
+/* Comentários */
+.secao-comentarios {
+    display: none;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.lista-comentarios {
+    margin-bottom: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.comentario-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.usuario-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #1976D2;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    text-transform: uppercase;
+}
+
+.comentario-conteudo {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+}
+
+.comentario-autor { font-weight: bold; color: #333; }
+.comentario-texto { color: #555; line-height: 1.4; }
+
+.form-comentario {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.form-comentario input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.form-comentario button {
+    background: #0D47A1;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Painéis de Formulários */
+.container-tela-oculta {
+    display: none;
+    padding: 15px;
+    background: white;
+    margin: 15px;
+    border-radius: 15px;
+    box-shadow:0 2px 5px rgba(0,0,0,.1);
+}
+
+.container-tela-oculta h2 {
+    margin-bottom: 15px;
+    color: #0D47A1;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.sub-campos-dinamicos {
+    background: #fdfdfd;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px dashed #b0bec5;
+    margin-top: 10px;
+}
+
+.sub-campos-dinamicos h4 {
+    margin-bottom: 10px;
+    color: #ff5722;
+}
+
+.grid-2-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 5px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.checkbox-item input {
+    width: auto;
+}
+
+.btn-tipo-midia {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.btn-tipo-midia.ativo {
+    background: #0D47A1;
+    color: white;
+}
+
+.checkbox-mostrar-senha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 14px;
+    user-select: none;
+}
+
+.checkbox-mostrar-senha input { width: auto; cursor: pointer; }
+
+.btn-enviar {
+    background: #0D47A1;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.btn-logout {
+    background: #D32F2F;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* --- DESIGN DO POPUP / MODAL DE LOGOUT --- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 360px;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: surgimentoModal 0.3s ease-out;
+}
+
+@keyframes surgimentoModal {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-box h3 {
+    font-size: 20px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.modal-botoes-grid {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-modal {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.btn-modal:hover {
+    filter: brightness(0.9);
+}
+
+.btn-modal-cancelar {
+    background: #eeeeee;
+    color: #333;
+}
+
+.btn-modal-sair {
+    background: #D32F2F;
+    color: white;
+}
+
+footer{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:#0D47A1;
+    display:flex;
+    justify-content:space-around;
+    padding:15px;
+    color:white;
+    z-index: 1000;
+}
+
+footer div {
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>📢 DivulgaTudo</h1>
+    <p>Hub Completo: Vídeos, Redes Sociais e Marketplace de Vendas</p>
+    <button id="btnInscreverHeader" class="btn-inscrever-header">✨ Criar Conta / Inscrever-se</button>
+</header>
+
+<!-- MODAL ELEGANTE DE CONFIRMAÇÃO DE SAÍDA -->
+<div id="modalLogout" class="modal-overlay">
+    <div class="modal-box">
+        <h3>Você quer sair mesmo? 🤔</h3>
+        <p>Ao confirmar, sua sessão atual será encerrada e você precisará logar de novo para fazer novos posts.</p>
+        <div class="modal-botoes-grid">
+            <button id="btnModalCancelar" class="btn-modal btn-modal-cancelar">Não, Cancelar</button>
+            <button id="btnModalSair" class="btn-modal btn-modal-sair">Sim, Sair</button>
+        </div>
+    </div>
+</div>
+
+<!-- TELA DE INSCRIÇÃO -->
+<div id="secaoInscrever" class="container-tela-oculta">
+    <h2>✍️ Criar Conta Nova</h2>
+    <form id="formCadastro">
+        <div class="form-group">
+            <label for="cadNome">Nome Completo</label>
+            <input type="text" id="cadNome" required placeholder="Seu nome...">
+        </div>
+        <div class="form-group">
+            <label for="cadEmail">E-mail</label>
+            <input type="email" id="cadEmail" required placeholder="seuemail@exemplo.com">
+        </div>
+        <div class="form-group">
+            <label for="cadSenha">Senha</label>
+            <input type="password" id="cadSenha" required placeholder="Crie uma senha...">
+            <label class="checkbox-mostrar-senha">
+                <input type="checkbox" id="chkMostrarSenha"> Mostrar senha
+            </label>
+        </div>
+        <button type="submit" class="btn-enviar">Concluir Cadastro</button>
+    </form>
+</div>
+
+<!-- TELA DE PERFIL -->
+<div id="secaoPerfil" class="container-tela-oculta">
+    <div id="perfilDeslogado">
+        <h2>👤 Login do Vendedor / Criador</h2>
+        <form id="formLogin">
+            <div class="form-group">
+                <label for="loginEmail">E-mail</label>
+                <input type="email" id="loginEmail" required placeholder="Seu e-mail...">
+            </div>
+            <div class="form-group">
+                <label for="loginSenha">Senha</label>
+                <input type="password" id="loginSenha" required placeholder="Sua senha...">
+                <label class="checkbox-mostrar-senha">
+                    <input type="checkbox" id="chkMostrarSenhaLogin"> Mostrar senha
+                </label>
+            </div>
+            <button type="submit" class="btn-enviar">Entrar no Painel</button>
+        </form>
+    </div>
+
+    <div id="perfilLogado" style="display: none;">
+        <h2>Sua Conta Digital</h2>
+        <div style="text-align:center; padding:20px 0;">
+            <div class="usuario-avatar" id="perfilAvatar" style="width:80px; height:80px; font-size:36px; margin:0 auto 15px auto; display:flex; align-items:center; justify-content:center;">U</div>
+            <h3 id="perfilNome">Nome</h3>
+            <p id="perfilEmail" style="color:#666;">email@email.com</p>
+            <button class="btn-logout" id="btnDispararLogout">🚪 Sair da Conta</button>
+        </div>
+    </div>
+</div>
+
+<!-- TELA DE PUBLICAÇÃO COMPLETA -->
+<div id="secaoPublicar" class="container-tela-oculta">
+    <h2>➕ Publicar Anúncio Avançado</h2>
+    <form id="formAnuncio">
+        <div class="form-group">
+            <label for="titulo">Título do Anúncio / Produto</label>
+            <input type="text" id="titulo" required placeholder="Ex: Smartphone Redmi Note 13 ou Canal de Vlogs">
+        </div>
+        
+        <div class="form-group">
+            <label for="categoriaSelec">Categoria Principal</label>
+            <select id="categoriaSelec" required>
+                <option value="video">📹 Canais de Vídeo</option>
+                <option value="vendas">🛒 Loja de Produtos / Vendas</option>
+                <option value="redes">🎵 Redes Sociais</option>
+            </select>
+            
+            <!-- SUB-CAMPOS: REDES SOCIAIS -->
+            <div id="camposRedesSociaisForm" class="sub-campos-dinamicos" style="display:none;">
+                <h4>🎵 Conectar Seus Perfis (@arroba)</h4>
+                <div class="grid-2-colunas">
+                    <div><label style="font-size:12px;">Instagram</label><input type="text" id="userInsta" placeholder="seu_perfil"></div>
+                    <div><label style="font-size:12px;">Facebook</label><input type="text" id="userFace" placeholder="minhaloja"></div>
+                </div>
+                <div class="grid-2-colunas" style="margin-top:5px;">
+                    <div><label style="font-size:12px;">YouTube</label><input type="text" id="userYoutube" placeholder="@canal"></div>
+                    <div><label style="font-size:12px;">TikTok</label><input type="text" id="userTiktok" placeholder="criador"></div>
+                </div>
+                <div style="margin-top:5px;"><label style="font-size:12px;">Kwai</label><input type="text" id="userKwai" placeholder="id_kwai"></div>
+            </div>
+
+            <!-- SUB-CAMPOS DETALHADOS: PRODUTO / VITRINE DE VENDAS -->
+            <div id="camposVendasForm" class="sub-campos-dinamicos" style="display:none;">
+                <h4>🛒 Detalhes do Produto e Configurações de Loja</h4>
+                <div class="grid-2-colunas">
+                    <div>
+                        <label style="font-size:12px;">Preço Original (R$)</label>
+                        <input type="number" step="0.01" id="vendaPrecoOriginal" placeholder="Ex: 150.00">
+                    </div>
+                    <div>
+                        <label style="font-size:12px;">Preço Promocional (R$)</label>
+                        <input type="number" step="0.01" id="vendaPrecoAtual" placeholder="Ex: 99.90">
+                    </div>
+                </div>
+                <div class="grid-2-colunas" style="margin-top:8px;">
+                    <div>
+                        <label style="font-size:12px;">Estoque Inicial (Unidades)</label>
+                        <input type="number" id="vendaEstoque" placeholder="Ex: 50">
+                    </div>
+                    <div>
+                        <label style="font-size:12px;">Condição</label>
+                        <select id="vendaCondicao">
+                            <option value="Novo">✨ Item Novo</option>
+                            <option value="Usado">🔄 Usado / Semi-novo</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2-colunas" style="margin-top:8px;">
+                    <div>
+                        <label style="font-size:12px;">Valor do Frete (R$)</label>
+                        <input type="number" step="0.01" id="vendaFrete" placeholder="0.00 para Frete Grátis">
+                    </div>
+                    <div>
+                        <label style="font-size:12px;">Link Geral de Apoio</label>
+                        <input type="url" id="vendaLinkPagamento" placeholder="https://seusite.com">
+                    </div>
+                </div>
+
+                <!-- CAMPO: LINK DE AFILIADO -->
+                <div style="margin-top:10px; background: #f3e5f5; padding: 10px; border-radius: 8px; border: 1px solid #d1c4e9;">
+                    <label style="font-size:13px; font-weight:bold; color:#6200ea;">🚀 Programa de Afiliados (Opcional):</label>
+                    <input type="url" id="vendaLinkAfiliado" placeholder="https://hotmart.com/produto-afiliado" style="margin-top:5px;">
+                    <small style="color:#555; display:block; margin-top:2px;">Se preenchido, gerará um botão de direcionamento imediato para a página de vendas oficial externa.</small>
+                </div>
+
+                <!-- DESTINOS EXCLUSIVOS DOS CANAIS DE PAGAMENTO -->
+                <div style="margin-top:10px; border-top: 1px solid #ddd; padding-top: 10px;">
+                    <label style="font-size:13px; font-weight:bold; color:#e65100;">🔗 Configurar Links Diretos de Pagamento:</label>
+                    <div style="margin-top:5px;">
+                        <label style="font-size:11px;">Link / Chave para Recebimento PIX</label>
+                        <input type="text" id="lnkPix" placeholder="Link de checkout Pix ou Chave Pix">
+                    </div>
+                    <div style="margin-top:5px;">
+                        <label style="font-size:11px;">Link para Checkout com Cartão de Crédito</label>
+                        <input type="url" id="lnkCartao" placeholder="https://mercado-pago-ou-asaas/checkout">
+                    </div>
+                    <div style="margin-top:5px;">
+                        <label style="font-size:11px;">Dados ou Link de Conta Bancária</label>
+                        <input type="text" id="lnkBanco" placeholder="Agência, Conta, Banco ou Link de depósito">
+                    </div>
+                </div>
+                
+                <div style="margin-top:10px;">
+                    <label style="font-size:12px; font-weight:bold; color:#0D47A1;">💳 Formas que aparecerão visíveis como selo:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item"><input type="checkbox" class="chk-pagamento" value="Pix" checked> ⚡ Pix</label>
+                        <label class="checkbox-item"><input type="checkbox" class="chk-pagamento" value="Cartão de Crédito" checked> 💳 Cartão de Crédito</label>
+                        <label class="checkbox-item"><input type="checkbox" class="chk-pagamento" value="Conta Bancária" checked> 🏦 Conta Bancária</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="descricao">Descrição Completa</label>
+            <textarea id="descricao" rows="3" required placeholder="Fale detalhadamente sobre o item, especificações..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="linkUrl">Link Principal de Apoio (Vídeo do YouTube ou Site)</label>
+            <input type="url" id="linkUrl" required placeholder="https://www.youtube.com/... ou site institucional">
+        </div>
+        
+        <div class="form-group">
+            <label>Mídia de Capa (Imagem ou Vídeo demonstrativo)</label>
+            <div style="display:flex; gap:10px; margin-bottom:10px;">
+                <button type="button" id="btnEscolherImagem" class="btn-tipo-midia ativo">🖼️ URL de Imagem</button>
+                <button type="button" id="btnEscolherVideo" class="btn-tipo-midia">🎬 Upload de Vídeo Local</button>
+            </div>
+            <div id="wrapperImagem"><input type="url" id="imagemUrl" placeholder="https://images.unsplash.com/..."></div>
+            <div id="wrapperVideo" style="display: none;"><input type="file" id="videoArquivo" accept="video/*"></div>
+        </div>
+        
+        <button type="submit" class="btn-enviar">Postar Oferta / Conteúdo</button>
+    </form>
+</div>
+
+<!-- CONTAINER PRINCIPAL (HOME) -->
+<div id="conteudoPrincipal">
+    <div class="search">
+        <input type="text" id="campoBusca" placeholder="Buscar produtos, canais, cupons e ofertas...">
+    </div>
+
+    <div class="categories">
+        <div class="categorias">
+            <div class="card-cat">📹 <h3>Canais de Vídeo</h3></div>
+            <div class="card-cat">🛒 <h3> Vendas</h3></div>
+            <div class="card-cat">🎵 <h3>Redes Sociais</h3></div>
+            <div class="card-cat">⭐ <h3>Destaques</h3></div>
+        </div>
+    </div>
+
+    <div class="destaques">
+        <h2 id="tituloDestaques">🔥 Feed Geral de Oportunidades</h2>
+        <div id="listaAnuncios">
+            
+            <!-- Exemplo Inicial com Sistema de Pagamento e Afiliado -->
+            <div class="anuncio">
+                <div class="badge-desconto">33% OFF</div>
+                <div class="media-container">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Tênis Esportivo">
+                </div>
+                <a href="https://www.youtube.com" target="_blank" class="btn-assistir-youtube">▶️ Apoie este canal: Inscreva-se, curta e comente</a>
+                
+                <h3>Tênis Performance Run Pro</h3>
+                <span class="badge-frete">🚚 FRETE GRÁTIS</span>
+                <span class="badge-condicao">Novo</span>
+                <span class="badge-afiliado">🔥 Afiliado</span>
+                
+                <div class="container-preco">
+                    <span class="preco-antigo">R$ 299,90</span>
+                    <span class="preco-atual">R$ 199,90</span>
+                </div>
+
+                <div class="info-estoque">
+                    🔥 Apenas 14 unidades restantes no estoque!
+                    <div class="barra-estoque"><div class="barra-estoque-progresso" style="width: 28%;"></div></div>
+                </div>
+
+                <div class="vitrine-pagamentos">
+                    <span>💳 Pagamentos aceitos pelo vendedor:</span>
+                    <div class="lista-badges-pagamento">
+                        <div class="badge-pag">Pix</div>
+                        <div class="badge-pag">Cartão de Crédito</div>
+                        <div class="badge-pag">Conta Bancária</div>
+                    </div>
+                </div>
+
+                <!-- Painel Exclusivo de Checkout Interno -->
+                <div class="painel-checkout-container">
+                    <h4>Selecione o Canal de Pagamento Desejado:</h4>
+                    <div class="grid-opcoes-pagamento">
+                        <a href="https://pix.com" target="_blank" class="opcao-pag-btn op-pix"><span>⚡ Ir para Pagamento PIX</span> ➔</a>
+                        <a href="https://cartao.com" target="_blank" class="opcao-pag-btn op-card"><span>💳 Pagar com Cartão de Crédito</span> ➔</a>
+                        <a href="https://banco.com" target="_blank" class="opcao-pag-btn op-bank"><span>🏦 Transferência / Conta Bancária</span> ➔</a>
+                    </div>
+                </div>
+
+                <p>O melhor calçado para corrida e caminhada leve. Absorção de impacto premium.</p>
+                
+                <div class="anuncio-botoes">
+                    <button class="btn" onclick="togglePainelCheckout(this)">💳 Escolher Forma de Pagamento</button>
+                    <a href="https://hotmart.com" target="_blank" class="btn-afiliado">🚀 Comprar pela Loja Oficial (Afiliado)</a>
+                    <button class="btn-redes-painel" style="display:none;">🌐 Ver Redes Sociais</button>
+                    <button class="btn-comentario" onclick="toggleComentarios(this)">💬 Perguntas</button>
+                    <button class="btn-like" onclick="alternarLike(this)">👍 <span class="contagem-likes">45</span></button>
+                    <button class="btn-compartilhar-post" onclick="compartilharItem('Tênis Performance Run Pro', 'Confira esta oferta incrível no DivulgaTudo!')">🔗 Compartilhar</button>
+                </div>
+                <div class="secao-comentarios">
+                    <div class="lista-comentarios"></div>
+                    <form class="form-comentario" onsubmit="adicionarComentario(event, this)">
+                        <input type="text" placeholder="Pergunte ao vendedor..." required>
+                        <button type="submit">Enviar</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div id="btnHome">🏠 Home</div>
+    <div id="btnPublicar">➕ Publicar</div>
+    <div id="btnCompartilharApp">🔗 Compartilhar</div>
+    <div id="btnPerfil">👤 Perfil</div>
+</footer>
+
+<script>
+let usuariosCadastrados = [{ nome: "Loja Oficial Admin", email: "admin@teste.com", senha: "123" }];
+let usuarioLogado = null; 
+let modoMidiaSelecionado = "imagem";
+
+function iniciarVideo(btnPlay, idVideo) {
+    const video = document.getElementById(idVideo);
+    btnPlay.style.display = "none";
+    video.controls = true;
+    video.play();
+}
+
+function alternarLike(botao) {
+    const spanContagem = botao.querySelector('.contagem-likes');
+    let likesAtuais = parseInt(spanContagem.textContent);
+    if (botao.classList.contains('curtido')) {
+        botao.classList.remove('curtido');
+        spanContagem.textContent = likesAtuais - 1;
+    } else {
+        botao.classList.add('curtido');
+        spanContagem.textContent = likesAtuais + 1;
+    }
+}
+
+function toggleComentarios(botao) {
+    const secao = botao.closest('.anuncio').querySelector('.secao-comentarios');
+    secao.style.display = (secao.style.display === "block") ? "none" : "block";
+}
+
+function togglePainelRedes(botao) {
+    const painel = botao.closest('.anuncio').querySelector('.painel-redes-container');
+    painel.style.display = (painel.style.display === "block") ? "none" : "block";
+}
+
+function togglePainelCheckout(botao) {
+    const painel = botao.closest('.anuncio').querySelector('.painel-checkout-container');
+    painel.style.display = (painel.style.display === "block") ? "none" : "block";
+}
+
+function compartilharItem(titulo, texto) {
+    if (navigator.share) {
+        navigator.share({
+            title: titulo,
+            text: texto,
+            url: window.location.href
+        }).catch(err => console.log("Erro ao compartilhar:", err));
+    } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert("📋 Link do DivulgaTudo copiado com sucesso! Agora você já pode enviar nas suas redes sociais.");
+    }
+}
+
+function adicionarComentario(event, form) {
+    event.preventDefault();
+    if (!usuarioLogado) {
+        alert("🚨 Faça login para enviar dúvidas ou comentários!");
+        return;
+    }
+    const input = form.querySelector('input');
+    const lista = form.previousElementSibling;
+    
+    if (input.value.trim() !== "") {
+        const div = document.createElement('div');
+        div.className = "comentario-item";
+        div.innerHTML = `
+            <div class="usuario-avatar" style="background:#0D47A1;">${usuarioLogado.nome.charAt(0).toUpperCase()}</div>
+            <div class="comentario-conteudo">
+                <span class="comentario-autor">${usuarioLogado.nome}</span>
+                <span class="comentario-texto">${input.value}</span>
+            </div>
+        `;
+        lista.appendChild(div);
+        input.value = "";
+        lista.scrollTop = lista.scrollHeight;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    const secaoPublicar = document.getElementById('secaoPublicar');
+    const secaoInscrever = document.getElementById('secaoInscrever');
+    const secaoPerfil = document.getElementById('secaoPerfil');
+    const conteudoPrincipal = document.getElementById('conteudoPrincipal');
+    const categoriaSelec = document.getElementById('categoriaSelec');
+    
+    const camposRedesSociaisForm = document.getElementById('camposRedesSociaisForm');
+    const camposVendasForm = document.getElementById('camposVendasForm');
+
+    const cadSenha = document.getElementById('cadSenha');
+    const loginSenha = document.getElementById('loginSenha');
+
+    // Elementos do Modal de Logout
+    const modalLogout = document.getElementById('modalLogout');
+    const btnDispararLogout = document.getElementById('btnDispararLogout');
+    const btnModalCancelar = document.getElementById('btnModalCancelar');
+    const btnModalSair = document.getElementById('btnModalSair');
+
+    // Fluxo de Interação do Modal de Logout
+    btnDispararLogout.addEventListener('click', function() {
+        modalLogout.style.display = "flex";
+    });
+
+    btnModalCancelar.addEventListener('click', function() {
+        modalLogout.style.display = "none";
+    });
+
+    btnModalSair.addEventListener('click', function() {
+        modalLogout.style.display = "none";
+        usuarioLogado = null;
+        document.getElementById('perfilLogado').style.display = "none";
+        document.getElementById('perfilDeslogado').style.display = "block";
+        document.getElementById('btnHome').click();
+    });
+
+    document.getElementById('chkMostrarSenha').addEventListener('change', function() {
+        cadSenha.type = this.checked ? "text" : "password";
+    });
+
+    document.getElementById('chkMostrarSenhaLogin').addEventListener('change', function() {
+        loginSenha.type = this.checked ? "text" : "password";
+    });
+
+    categoriaSelec.addEventListener('change', function() {
+        camposRedesSociaisForm.style.display = "none";
+        camposVendasForm.style.display = "none";
+        
+        if (this.value === 'redes') {
+            camposRedesSociaisForm.style.display = "block";
+        } else if (this.value === 'vendas') {
+            camposVendasForm.style.display = "block";
+        }
+    });
+
+    function esconderTodasTelas() {
+        conteudoPrincipal.style.display = "none";
+        secaoPublicar.style.display = "none";
+        secaoInscrever.style.display = "none";
+        secaoPerfil.style.display = "none";
+    }
+
+    document.getElementById('btnHome').addEventListener('click', () => { esconderTodasTelas(); conteudoPrincipal.style.display = "block"; });
+    document.getElementById('btnPerfil').addEventListener('click', () => { esconderTodasTelas(); secaoPerfil.style.display = "block"; });
+    document.getElementById('btnInscreverHeader').addEventListener('click', () => { esconderTodasTelas(); secaoInscrever.style.display = "block"; });
+    
+    document.getElementById('btnCompartilharApp').addEventListener('click', () => {
+        compartilharItem('DivulgaTudo', 'Olha que incrível esse Hub de canais, vídeos e ofertas virtuais!');
+    });
+
+    document.getElementById('btnPublicar').addEventListener('click', function() {
+        if(!usuarioLogado) {
+            alert("🚨 Faça login no Perfil para publicar um produto ou anúncio.");
+            document.getElementById('btnPerfil').click();
+            return;
+        }
+        esconderTodasTelas();
+        secaoPublicar.style.display = "block";
+    });
+
+    document.getElementById('btnEscolherImagem').addEventListener('click', function() {
+        modoMidiaSelecionado = "imagem";
+        this.classList.add('ativo');
+        document.getElementById('btnEscolherVideo').classList.remove('ativo');
+        document.getElementById('wrapperImagem').style.display = "block";
+        document.getElementById('wrapperVideo').style.display = "none";
+    });
+
+    document.getElementById('btnEscolherVideo').addEventListener('click', function() {
+        modoMidiaSelecionado = "video";
+        this.classList.add('ativo');
+        document.getElementById('btnEscolherImagem').classList.remove('ativo');
+        document.getElementById('wrapperVideo').style.display = "block";
+        document.getElementById('wrapperImagem').style.display = "none";
+    });
+
+    document.getElementById('formCadastro').addEventListener('submit', function(e) {
+        e.preventDefault();
+        usuariosCadastrados.push({
+            nome: document.getElementById('cadNome').value,
+            email: document.getElementById('cadEmail').value,
+            senha: cadSenha.value
+        });
+        alert("Conta Criada! Faça Login na aba Perfil.");
+        document.getElementById('chkMostrarSenha').checked = false;
+        cadSenha.type = "password";
+        document.getElementById('btnPerfil').click();
+    });
+
+    document.getElementById('formLogin').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const senha = loginSenha.value;
+        const user = usuariosCadastrados.find(u => u.email === email && u.senha === senha);
+        if(user) {
+            usuarioLogado = user;
+            document.getElementById('perfilNome').textContent = user.nome;
+            document.getElementById('perfilEmail').textContent = user.email;
+            document.getElementById('perfilDeslogado').style.display = "none";
+            document.getElementById('perfilLogado').style.display = "block";
+            alert("Logado com sucesso!");
+            document.getElementById('chkMostrarSenhaLogin').checked = false;
+            loginSenha.type = "password";
+            document.getElementById('btnHome').click();
+        } else {
+            alert("Dados inválidos!");
+        }
+    });
+
+    document.getElementById('formAnuncio').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const tituloVal = document.getElementById('titulo').value;
+        const categoryVal = categoriaSelec.value;
+        const descricaoVal = document.getElementById('descricao').value;
+        const linkVal = document.getElementById('linkUrl').value;
+
+        const idUnicoVideo = "vid_" + Date.now();
+        const novoAnuncio = document.createElement('div');
+        novoAnuncio.className = "anuncio";
+
+        let htmlVendasCapa = "";
+        let htmlDetalhesVenda = "";
+        let htmlPainelCheckoutMestre = "";
+        let btnAfiliadoHTML = "";
+        let btnAcaoPrincipal = `<a href="${linkVal}" target="_blank" class="btn">Acessar Link</a>`;
+
+        if (categoryVal === 'vendas') {
+            const precoOriginal = parseFloat(document.getElementById('vendaPrecoOriginal').value) || 0;
+            const precoAtual = parseFloat(document.getElementById('vendaPrecoAtual').value) || 0;
+            const estoque = parseInt(document.getElementById('vendaEstoque').value) || 10;
+            const condicao = document.getElementById('vendaCondicao').value;
+            const frete = parseFloat(document.getElementById('vendaFrete').value) || 0;
+            const linkGeral = document.getElementById('vendaLinkPagamento').value || linkVal;
+            const linkAfiliado = document.getElementById('vendaLinkAfiliado').value;
+
+            const pixDestino = document.getElementById('lnkPix').value || linkGeral;
+            const cardDestino = document.getElementById('lnkCartao').value || linkGeral;
+            const bankDestino = document.getElementById('lnkBanco').value || linkGeral;
+
+            if (precoOriginal > precoAtual && precoAtual > 0) {
+                const descPct = Math.round(((precoOriginal - precoAtual) / precoOriginal) * 100);
+                htmlVendasCapa = `<div class="badge-desconto">${descPct}% OFF</div>`;
+            }
+
+            const freteTexto = frete === 0 ? "🚚 FRETE GRÁTIS" : `🚚 Frete: R$ ${frete.toFixed(2)}`;
+            
+            const checks = document.querySelectorAll('.chk-pagamento:checked');
+            let arrayPags = [];
+            checks.forEach(c => arrayPags.push(c.value));
+            if(arrayPags.length === 0) arrayPags.push("Combinar com o Vendedor");
+
+            let badgesPagHTML = arrayPags.map(p => `<div class="badge-pag">${p}</div>`).join('');
+            let badgeAfiliadoTag = linkAfiliado ? `<span class="badge-afiliado">🔥 Afiliado</span>` : '';
+
+            htmlDetalhesVenda = `
+                <span class="badge-frete" style="background:${frete === 0 ? '#00bfa5':'#546e7a'}">${freteTexto}</span>
+                <span class="badge-condicao">${condicao}</span>
+                ${badgeAfiliadoTag}
+                
+                <div class="container-preco">
+                    ${precoOriginal > 0 ? `<span class="preco-antigo">R$ ${precoOriginal.toFixed(2)}</span>` : ''}
+                    <span class="preco-atual">R$ ${precoAtual.toFixed(2)}</span>
+                </div>
+
+                <div class="info-estoque">
+                    ⚡ Apenas ${estoque} unidades disponíveis!
+                    <div class="barra-estoque"><div class="barra-estoque-progresso" style="width: 60%;"></div></div>
+                </div>
+
+                <div class="vitrine-pagamentos">
+                    <span>💳 Vendedor aceita:</span>
+                    <div class="lista-badges-pagamento">
+                        ${badgesPagHTML}
+                    </div>
+                </div>
+            `;
+
+            htmlPainelCheckoutMestre = `
+                <div class="painel-checkout-container">
+                    <h4>Selecione o Canal de Pagamento Desejado:</h4>
+                    <div class="grid-opcoes-pagamento">
+                        <a href="${pixDestino}" target="_blank" class="opcao-pag-btn op-pix"><span>⚡ Ir para Pagamento PIX</span> ➔</a>
+                        <a href="${cardDestino}" target="_blank" class="opcao-pag-btn op-card"><span>💳 Pagar com Cartão de Crédito</span> ➔</a>
+                        <a href="${bankDestino}" target="_blank" class="opcao-pag-btn op-bank"><span>🏦 Transferência / Conta Bancária</span> ➔</a>
+                    </div>
+                </div>
+            `;
+
+            btnAcaoPrincipal = `<button class="btn" onclick="togglePainelCheckout(this)">💳 Escolher Forma de Pagamento</button>`;
+            
+            if(linkAfiliado) {
+                btnAfiliadoHTML = `<a href="${linkAfiliado}" target="_blank" class="btn-afiliado">🚀 Comprar pela Loja Oficial (Afiliado)</a>`;
+            }
+        }
+
+        let htmlBotoesRedes = "";
+        let temAlgumaRede = false;
+        if(categoryVal === 'redes') {
+            const formatarUser = (val) => val.trim().replace('@', '');
+            const inst = formatarUser(document.getElementById('userInsta').value);
+            const fb = formatarUser(document.getElementById('userFace').value);
+            const yt = formatarUser(document.getElementById('userYoutube').value);
+            const tk = formatarUser(document.getElementById('userTiktok').value);
+            const kw = formatarUser(document.getElementById('userKwai').value);
+
+            if(inst) { htmlBotoesRedes += `<a href="https://instagram.com/${inst}" target="_blank" class="link-rede-social-btn btn-ig">📸 Instagram (@${inst})</a>`; temAlgumaRede = true; }
+            if(fb) { htmlBotoesRedes += `<a href="https://facebook.com/${fb}" target="_blank" class="link-rede-social-btn btn-fb">👥 Facebook (${fb})</a>`; temAlgumaRede = true; }
+            if(yt) { let target = yt.includes('@') ? yt : '@' + yt; htmlBotoesRedes += `<a href="https://youtube.com/${target}" target="_blank" class="link-rede-social-btn btn-yt">📺 YouTube (${yt})</a>`; temAlgumaRede = true; }
+            if(tk) { htmlBotoesRedes += `<a href="https://tiktok.com/@${tk}" target="_blank" class="link-rede-social-btn btn-tk">🎵 TikTok (@${tk})</a>`; temAlgumaRede = true; }
+            if(kw) { htmlBotoesRedes += `<a href="https://kwai.com/@${kw}" target="_blank" class="link-rede-social-btn btn-kw">🔥 Kwai (${kw})</a>`; temAlgumaRede = true; }
+        }
+
+        let botaoGatilhoRedes = temAlgumaRede ? `<button class="btn-redes-painel" onclick="togglePainelRedes(this)">🌐 Ver Redes Sociais</button>` : '';
+
+        let tagMidiaHTML = "";
+        if (modoMidiaSelecionado === "video") {
+            const arquivoInput = document.getElementById('videoArquivo');
+            if(arquivoInput.files && arquivoInput.files[0]) {
+                const videoUrl = URL.createObjectURL(arquivoInput.files[0]);
+                tagMidiaHTML = `
+                    <div class="media-container">
+                        <button class="btn-play-video" type="button" onclick="iniciarVideo(this, '${idUnicoVideo}')">▶️</button>
+                        <video id="${idUnicoVideo}" src="${videoUrl}" preload="metadata"></video>
+                    </div>`;
+            } else {
+                tagMidiaHTML = `<div class="media-container"><img src="https://via.placeholder.com/500x250" alt=""></div>`;
+            }
+        } else {
+            let imgVal = document.getElementById('imagemUrl').value || "https://via.placeholder.com/500x250";
+            tagMidiaHTML = `<div class="media-container"><img src="${imgVal}" alt=""></div>`;
+        }
+
+        novoAnuncio.innerHTML = `
+            ${htmlVendasCapa}
+            ${tagMidiaHTML}
+            <a href="${linkVal}" target="_blank" class="btn-assistir-youtube">▶️ Apoie este canal: Inscreva-se, curta e comente</a>
+            
+            <h3>${tituloVal}</h3>
+            ${htmlDetalhesVenda}
+            ${htmlPainelCheckoutMestre}
+            <p style="margin-top:8px;">${descricaoVal}</p>
+            
+            <div class="painel-redes-container">
+                <div class="painel-redes-grid">${htmlBotoesRedes}</div>
+            </div>
+
+            <div class="anuncio-botoes">
+                ${btnAcaoPrincipal}
+                ${btnAfiliadoHTML}
+                ${botaoGatilhoRedes}
+                <button class="btn-comentario" type="button" onclick="toggleComentarios(this)">💬 Perguntas / Comentários</button>
+                <button class="btn-like" type="button" onclick="alternarLike(this)">👍 <span class="contagem-likes">0</span></button>
+                <button class="btn-compartilhar-post" type="button" onclick="compartilharItem('${tituloVal}', 'Dê uma olhada nisso no DivulgaTudo!')">🔗 Compartilhar</button>
+            </div>
+            <div class="secao-comentarios">
+                <div class="lista-comentarios"></div>
+                <form class="form-comentario" onsubmit="adicionarComentario(event, this)">
+                    <input type="text" placeholder="Escreva aqui..." required>
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+        `;
+
+        document.getElementById('listaAnuncios').insertBefore(novoAnuncio, document.getElementById('listaAnuncios').firstChild);
+        
+        document.getElementById('formAnuncio').reset();
+        camposRedesSociaisForm.style.display = "none";
+        camposVendasForm.style.display = "none";
+        document.getElementById('btnEscolherImagem').click();
+        
+        esconderTodasTelas();
+        conteudoPrincipal.style.display = "block";
+        alert("🚀 Anúncio publicado com sucesso!");
+    });
+});
+</script>
+
+</body>
+</html>
